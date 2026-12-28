@@ -1,0 +1,76 @@
+/* order slip */
+.order{height:100vh;height:100svh;min-height:600px;overflow:hidden;--shade:#150704b8}
+.order .bgi img{filter:blur(7px)}
+.slot{position:absolute;z-index:4;top:0;left:50%;translate:-50% 0;width:min(860px,94vw);height:20px;background:#0c0402;border-radius:0 0 10px 10px;box-shadow:0 10px 24px #000c}
+.paper{position:absolute;z-index:3;top:10px;left:50%;translate:-50% 0;width:min(780px,88vw);max-height:calc(100% - 40px);overflow:hidden;padding-bottom:20px;filter:drop-shadow(0 24px 40px #000a)}
+.roll-out{background:#fffaf0;color:#1d120c;padding:clamp(34px,6vh,60px) clamp(22px,2.6vw,42px) 34px;transform:translateY(-101%);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),97.5% 100%,95% calc(100% - 12px),92.5% 100%,90% calc(100% - 12px),87.5% 100%,85% calc(100% - 12px),82.5% 100%,80% calc(100% - 12px),77.5% 100%,75% calc(100% - 12px),72.5% 100%,70% calc(100% - 12px),67.5% 100%,65% calc(100% - 12px),62.5% 100%,60% calc(100% - 12px),57.5% 100%,55% calc(100% - 12px),52.5% 100%,50% calc(100% - 12px),47.5% 100%,45% calc(100% - 12px),42.5% 100%,40% calc(100% - 12px),37.5% 100%,35% calc(100% - 12px),32.5% 100%,30% calc(100% - 12px),27.5% 100%,25% calc(100% - 12px),22.5% 100%,20% calc(100% - 12px),17.5% 100%,15% calc(100% - 12px),12.5% 100%,10% calc(100% - 12px),7.5% 100%,5% calc(100% - 12px),2.5% 100%,0 calc(100% - 12px))}
+.print .roll-out{animation:print 2.6s steps(26,end) forwards}
+@keyframes print{to{transform:none}}
+.roll-out header{text-align:center;padding-bottom:1.8vh;border-bottom:2px dashed #1d120c55}
+.roll-out header strong{display:block;font:800 clamp(28px,5.4vh,62px)/1.1 Almarai;letter-spacing:-.03em}
+.roll-out header span{font-size:clamp(15px,1.9vh,20px)}
+.roll-out a{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:10px;padding:1.5vh 0;border-bottom:1px solid #1d120c26;font:400 clamp(20px,3.7vh,44px)/1.3 Lalezar;transition:padding .25s,color .25s}
+.roll-out a b{font-weight:400;font-size:1.7em;line-height:1;color:var(--red)}
+.roll-out a:hover{padding-inline-start:12px;color:var(--red)}
+.tablet-row{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:10px;padding:1.6vh 0;font:800 clamp(16px,2.5vh,28px)/1.5 Almarai}
+.mini,.tab{display:block;aspect-ratio:1;border-radius:50%;background:linear-gradient(#b9ab9a,#b9ab9a) center/70% 5% no-repeat,radial-gradient(circle at 34% 28%,#fff,#f3ece2 48%,#cfc2b2 100%);box-shadow:0 0 0 1px #0001,0 5px 12px #0004}
+.mini{width:42px}
+.roll-out footer{text-align:center;padding-top:1.6vh;border-top:2px dashed #1d120c55;font:400 clamp(22px,4vh,46px)/1.3 Lalezar}
+
+/* act shell */
+.act-stage{height:100vh;height:100svh;min-height:560px;overflow:hidden;cursor:pointer;--bg:#150704}
+.act-stage:focus{outline:none}
+.fit{position:absolute;left:50%;top:50%;width:max(100vw,177.8vh);aspect-ratio:16/9;translate:-50% -50%}
+.fit>img:not(.dome){position:absolute;inset:0}
+.act-stage p{position:absolute;z-index:6;font:400 clamp(54px,9.4vw,180px)/1.12 Lalezar;margin:0;transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.4,1);text-shadow:0 5px 50px #000b}
+.act-stage .after{opacity:0;transform:scale(.7)}
+.done .after{opacity:1;transform:none}
+.done .before{opacity:0}
+
+/* 1: the cloche */
+.cloche .dome{position:absolute;z-index:2;width:56%;height:auto;left:21.8%;bottom:17.5%;object-fit:contain;filter:drop-shadow(0 16px 18px #0009);transition:transform 1.5s cubic-bezier(.6,-.12,.25,1)}
+.cloche.done .dome{transform:translate(9%,-175%) rotate(13deg)}
+.cloche::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 48% 62% at 50% 66%,#0000 40%,#0b0301d9 100%);transition:opacity 1.2s}
+.cloche .glint{position:absolute;z-index:3;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 34% 42% at 50% 66%,#ffd98f8c,#0000)}
+.cloche.done .glint{animation:glint 2.2s .45s ease-out}
+@keyframes glint{25%{opacity:1}}
+.cloche .after{inset-inline:0;top:13%;text-align:center;transition-delay:.95s}
+
+/* 2: the screen burns */
+.burn .fit>img{filter:brightness(.6)}
+.burn .fit>.late{filter:brightness(.88)}
+.burn .late{opacity:0;transition:opacity 1.6s .5s}
+.burn.done .late{opacity:1}
+.burn .flames{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.burn .before{inset-inline:0;top:17%;text-align:center;color:#fff3cf;text-shadow:0 0 50px #ff3c00,0 0 14px #7a1200;animation:heat 2.4s ease-in-out infinite}
+@keyframes heat{50%{transform:scale(1.035) skewX(-.8deg)}}
+.burn .tab{position:absolute;z-index:7;width:clamp(96px,11vw,190px);left:50%;bottom:9%;margin-left:calc(clamp(96px,11vw,190px)/-2);box-shadow:0 0 0 10px #fff3,0 0 70px #fff9;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+.burn.done .tab{animation:drop 1.5s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes drop{30%{transform:translateY(-34vh) scale(1.25) rotate(160deg);opacity:1}70%{transform:translateY(-20vh) scale(9);opacity:.75}100%{transform:translateY(-20vh) scale(22);opacity:0}}
+.burn .after{inset-inline:0;bottom:4%;text-align:center;color:#fff;transition-delay:1.2s}
+
+/* 3: lights off */
+.torch::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle 34vh at var(--x,40%) var(--y,32%),#0000 0,#02061599 62%,#020615f7 100%)}
+.torch .bgi{--shade:linear-gradient(#0000,#0000)}
+
+/* 4: the wall */
+.wall .shards{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.wall .before{inset-inline:0;top:7%;text-align:center;animation:heat 1.6s ease-in-out infinite;color:#fff;text-shadow:0 3px 30px #5b1500,0 0 8px #5b1500}
+.wall .after{inset-inline:0;bottom:7%;text-align:center;color:#ffe3b0;transition-delay:1.05s}
+.wall .siren{display:none}
+.wall.done .siren{display:block}
+.wall.done .fit{animation:quake .75s .3s linear}
+.wall.done .shards{animation:quake .4s linear}
+@keyframes quake{10%{transform:translate(-14px,9px)}25%{transform:translate(12px,-13px)}40%{transform:translate(-11px,-8px)}55%{transform:translate(9px,10px)}70%{transform:translate(-6px,5px)}85%{transform:translate(4px,-4px)}}
+.wall::after{content:"";position:absolute;inset:auto 0 0;height:44%;z-index:2;background:linear-gradient(0deg,#3b0a05,#0000);pointer-events:none}
+
+@media(max-width:820px){
+ .act-stage p{font-size:15vw}
+ .cloche .after{top:16%}
+}
+@media(prefers-reduced-motion:reduce){
+ .print .roll-out{animation:none;transform:none}
+ .act-stage *{animation:none!important;transition:none!important}
+ .burn.done .tab,.cloche.done .dome{display:none}
+}
