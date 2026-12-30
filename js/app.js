@@ -35,13 +35,13 @@
   function song(n, img, ly, extra) {
     return '<section class="song t' + n + '" data-stop style="--h:' + (ly.length * 34 + 100) + 'vh"><div class="pin">' + bg(img) + (extra || '') + '<div class="roll">' + ps(ly) + '</div></div></section>';
   }
-  function end(label, a) { return '<section class="endcard" data-stop><div><div class="pill" data-spin></div><small>' + label + '</small>' + ps(a) + '</div></section>'; }
+  function end(label, a) { return '<section class="endcard" data-stop><div><img class="pack" data-spin src="assets/pack.png" alt="علبة نرهافلكس"><small>' + label + '</small>' + ps(a) + '</div></section>'; }
 
   var fire = '<canvas class="fx" aria-hidden="true"></canvas>';
   var a = C.d1, b = C.d2, c = C.d3, d = C.d4, h = '';
   var doors = [[1, 'd1c1', a.concept, '52% 50%'], [2, 'd2', b.concept, '53% 50%'], [3, 'd3', c.concept, '38% 50%'], [4, 'd4', d.demo, '72% 50%']];
 
-  h += '<section class="stage" id="hero" data-stop>' + bg('hero', 1) + fire + '<div class="copy"><h1>حملة أقراص <em>الحموضة</em></h1><p>أربعة اتجاهات إبداعية لـ <bdi dir="ltr">nerhadou</bdi></p></div><span class="note">الصور تخيّلية لتوضيح الأفكار</span></section>';
+  h += '<section class="stage" id="hero" data-stop>' + bg('hero', 1) + fire + '<div class="copy"><h1>حملة <em>نرهافلكس</em></h1><p>أربعة اتجاهات إبداعية لدوا الحموضة من <bdi dir="ltr">Nerhadou</bdi></p></div><span class="note">الصور تخيّلية لتوضيح الأفكار</span></section>';
   h += ACTS.html.receipt(doors.map(function (o) { return [o[0], o[2].map(esc).join(' ')]; }));
 
   h += cover(1, 'd1c1', a.concept) + think(1, 'hero', beat('INSIGHT', a.insight, 1) + beat('RATIONALE', a.rationale) + beat('IDEA', a.idea)) + ACTS.html.cloche();
@@ -75,7 +75,7 @@
   /* scroll-linked motion */
   var px = $$('[data-px]'), scenes = $$('.scene'), spin = $$('[data-spin]'), links = $$('#links a'), closeEl = $('#close');
   var lit = $$('[data-lit]').map(function (e) { return { e: e, w: $$('.w', e) }; });
-  var songs = $$('.song').map(function (e) { var p = $$('.roll p', e); return { e: e, r: $('.roll', e), p: p, cur: -1, fix: p.findIndex(function (q) { return /nerhadou/.test(q.textContent); }) }; });
+  var songs = $$('.song').map(function (e) { var p = $$('.roll p', e); return { e: e, r: $('.roll', e), p: p, cur: -1, fix: p.findIndex(function (q) { return /نرهافلكس/.test(q.textContent); }) }; });
   var covers = [1, 2, 3, 4].map(function (n) { return $('#d' + n); });
   var mx = 0, my = 0, busy = false;
 
@@ -112,7 +112,7 @@
     });
     spin.forEach(function (e) {
       var r = e.getBoundingClientRect();
-      if (r.bottom > -H && r.top < H * 1.5) e.style.transform = 'rotate(' + ((r.top / H - 0.3) * -120) + 'deg)';
+      if (r.bottom > -H && r.top < H * 1.5) e.style.transform = 'rotate(' + (r.top / H - 0.2) * -16 + 'deg)';
     });
     covers.forEach(function (v, i) { if (v.getBoundingClientRect().top < H * 0.4) now = i; });
     if (closeEl.getBoundingClientRect().top < H * 0.4) now = -1;

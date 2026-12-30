@@ -4,22 +4,22 @@ window.ACTS = (function () {
   'use strict';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
-  var N = '<bdi dir="ltr">nerhadou</bdi>';
+  var N = 'نرهافلكس';
 
   /* every line below is lifted from the brief */
   var html = {
     receipt: function (rows) {
       return '<section class="order" id="order" data-stop><div class="bgi" data-px><img src="assets/hero.jpg" alt=""></div><div class="slot"></div><div class="paper"><div class="roll-out">' +
-        '<header><strong dir="ltr">nerhadou</strong><span>أربعة اتجاهات إبداعية</span></header>' +
+        '<header><strong>نرهافلكس</strong><span>أربعة اتجاهات إبداعية</span></header>' +
         rows.map(function (o) { return '<a href="#d' + o[0] + '" class="t' + o[0] + '"><b>' + o[0] + '</b><span>' + o[1] + '</span></a>'; }).join('') +
-        '<div class="tablet-row"><i class="mini"></i><span>قرص ' + N + ' للحموضة<br>قرص لكل واحد بعد الأكل</span></div>' +
+        '<div class="tablet-row"><img class="mini" src="assets/pack.png" alt=""><span>رقاقة ' + N + ' للحموضة<br>رقاقة لكل واحد بعد الأكل</span></div>' +
         '<footer>بالهنا والشفا</footer></div></div></section>';
     },
     cloche: function () {
       return act('cloche', '<div class="fit"><img src="assets/a1.jpg" alt=""><img class="dome" src="assets/dome.png" alt=""></div><div class="glint"></div><p class="after">إيه ده؟</p>');
     },
     fire: function () {
-      return act('burn', '<div class="fit"><img src="assets/d2.jpg" alt=""><img class="late" src="assets/d2b.jpg" alt=""></div><canvas class="flames"></canvas><p class="before">أنا صدري قايد نار</p><i class="tab"></i><p class="after">' + N + '<br>هيطفيها</p>');
+      return act('burn', '<div class="fit"><img src="assets/d2.jpg" alt=""><img class="late" src="assets/d2b.jpg" alt=""></div><canvas class="flames"></canvas><p class="before">أنا صدري قايد نار</p><img class="tab" src="assets/pack.png" alt=""><p class="after">' + N + '<br>هيطفيها</p>');
     },
     wall: function () {
       return act('wall', '<div class="fit"><img src="assets/d4.jpg" alt=""></div><div class="siren"></div><canvas class="shards"></canvas><p class="before">نار نااااااار</p><p class="after">أوعى الطريق<br>أوعى الطريق</p>');

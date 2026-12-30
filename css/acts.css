@@ -12,9 +12,8 @@
 .roll-out a{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:10px;padding:1.5vh 0;border-bottom:1px solid #1d120c26;font:400 clamp(20px,3.7vh,44px)/1.3 Lalezar;transition:padding .25s,color .25s}
 .roll-out a b{font-weight:400;font-size:1.7em;line-height:1;color:var(--red)}
 .roll-out a:hover{padding-inline-start:12px;color:var(--red)}
-.tablet-row{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:10px;padding:1.6vh 0;font:800 clamp(16px,2.5vh,28px)/1.5 Almarai}
-.mini,.tab{display:block;aspect-ratio:1;border-radius:50%;background:linear-gradient(#b9ab9a,#b9ab9a) center/70% 5% no-repeat,radial-gradient(circle at 34% 28%,#fff,#f3ece2 48%,#cfc2b2 100%);box-shadow:0 0 0 1px #0001,0 5px 12px #0004}
-.mini{width:42px}
+.tablet-row{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;padding:1.6vh 0;font:800 clamp(16px,2.5vh,28px)/1.5 Almarai}
+.mini{width:70px;height:auto;object-fit:contain}
 .roll-out footer{text-align:center;padding-top:1.6vh;border-top:2px dashed #1d120c55;font:400 clamp(22px,4vh,46px)/1.3 Lalezar}
 
 /* act shell */
@@ -44,10 +43,13 @@
 .burn .flames{position:absolute;inset:0;width:100%;height:100%;z-index:3}
 .burn .before{inset-inline:0;top:17%;text-align:center;color:#fff3cf;text-shadow:0 0 50px #ff3c00,0 0 14px #7a1200;animation:heat 2.4s ease-in-out infinite}
 @keyframes heat{50%{transform:scale(1.035) skewX(-.8deg)}}
-.burn .tab{position:absolute;z-index:7;width:clamp(96px,11vw,190px);left:50%;bottom:9%;margin-left:calc(clamp(96px,11vw,190px)/-2);box-shadow:0 0 0 10px #fff3,0 0 70px #fff9;animation:beat 1.3s ease-in-out infinite}
+.burn .tab{position:absolute;z-index:7;width:clamp(200px,24vw,430px);height:auto;object-fit:contain;left:50%;bottom:6%;margin-left:calc(clamp(200px,24vw,430px)/-2);filter:drop-shadow(0 0 34px #fffc);animation:beat 1.3s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.07)}}
 .burn.done .tab{animation:drop 1.5s cubic-bezier(.3,0,.2,1) forwards}
-@keyframes drop{30%{transform:translateY(-34vh) scale(1.25) rotate(160deg);opacity:1}70%{transform:translateY(-20vh) scale(9);opacity:.75}100%{transform:translateY(-20vh) scale(22);opacity:0}}
+@keyframes drop{35%{transform:translateY(-30vh) scale(1.35) rotate(-6deg);opacity:1}72%{transform:translateY(-26vh) scale(1.6) rotate(0);opacity:1}100%{transform:translateY(-26vh) scale(1.75);opacity:0}}
+.burn::after{content:"";position:absolute;left:50%;top:50%;width:20vmax;aspect-ratio:1;margin:-10vmax;border-radius:50%;z-index:5;opacity:0;pointer-events:none;background:radial-gradient(#fff0 30%,#e8fbffd9 62%,#fff0 72%)}
+.burn.done::after{animation:wave 1.1s .45s ease-out}
+@keyframes wave{0%{transform:scale(.2);opacity:1}100%{transform:scale(9);opacity:0}}
 .burn .after{inset-inline:0;bottom:4%;text-align:center;color:#fff;transition-delay:1.2s}
 
 /* 3: lights off */

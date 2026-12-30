@@ -105,8 +105,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-eve
 .endcard small{text-align:center}
 .endcard p{font:400 clamp(42px,7vw,134px)/1.2 Lalezar}
 .endcard p:last-of-type{color:var(--red)}
-.pill{width:clamp(90px,11vw,190px);aspect-ratio:1;border-radius:50%;margin:0 auto 34px;background:radial-gradient(circle at 34% 28%,#fff,#f3ece2 48%,#cfc2b2 100%);box-shadow:inset 0 0 0 10px #ffffff66,0 0 60px #5a2a1433;position:relative}
-.pill::after{content:"";position:absolute;inset:47.5% 14%;background:#b9ab9a;border-radius:9px;box-shadow:0 2px 0 #fff}
+.pack{width:clamp(220px,25vw,440px);height:auto;object-fit:contain;margin:0 auto 30px;filter:drop-shadow(0 26px 26px #5a2a1455)}
 
 .siren{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 74% 6%,#ff2a1a99,#0000 45%);animation:siren 1.5s ease-in-out infinite}
 @keyframes siren{50%{opacity:.15}}
